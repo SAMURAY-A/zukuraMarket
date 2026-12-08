@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zukura Uz Shop — O'zbekiston mahsulotlari Yaponiyada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- Brand Logo -->
+      <div class="topbar-left">
+        <a href="#bosh-sahifa" class="brand-logo" id="brandLogoBtn" aria-label="Zukura Uz Shop">
+          <div class="brand-badge">
+            <svg viewBox="0 0 44 44" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="44" height="44" rx="10" fill="#ffffff" />
+              <path d="M11 11H33L16 33H33" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="33" cy="11" r="2.5" fill="#16a34a" />
+            </svg>
+          </div>
+          <span class="brand-name">Zukura Uz Shop</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Theme Toggle Pill -->
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Mavzuni almashtirish">
+        <span class="theme-knob" aria-hidden="true"></span>
+        <span class="theme-label" id="themeLabel">DARK</span>
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">
+          <!-- Moon / Sun SVG swapped by JS or CSS -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Search Input -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Mahsulot nomini yozing..." autocomplete="off" />
+        <button type="button" id="searchClearBtn" class="search-clear hidden" aria-label="Qidiruvni tozalash">✕</button>
+      </div>
+
+      <!-- Uzbekistan Banner + Cart Row -->
+      <div class="topbar-right">
+        <div class="uzbekistan-banner" title="O'zbekiston mahsulotlari">
+          <svg viewBox="0 0 170 46" width="146" height="40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="170" height="46" rx="8" fill="#ffffff" />
+            <!-- Decorative Flag Stripes -->
+            <rect x="6" y="5" width="158" height="4" rx="2" fill="#0099b5" />
+            <rect x="6" y="10" width="158" height="2" rx="1" fill="#ce1126" />
+            <rect x="6" y="36" width="158" height="2" rx="1" fill="#ce1126" />
+            <rect x="6" y="39" width="158" height="4" rx="2" fill="#1eb53a" />
+            <text x="85" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.2" fill="#0f172a">UZBEKISTAN</text>
+          </svg>
+        </div>
+
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Savatni ochish">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Savat</span>
+          <span class="cart-badge hidden" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-header Announcement Pill -->
+  <div class="announcement-wrap">
+    <div class="announcement-pill">
+      <span class="uz-tag">UZ</span>
+      <span class="announcement-text">O'zbekiston mahsulotlari Yaponiyada</span>
+      <span class="jp-flag" aria-hidden="true">🇯🇵</span>
+    </div>
+  </div>
+
+  <!-- Mobile Quick Action Buttons (Visible <= 850px) -->
+  <div class="mobile-quick-actions">
+    <button type="button" class="mobile-action-btn" id="mobileKatalogBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>KATALOG</span>
+    </button>
+    <button type="button" class="mobile-action-btn" id="mobileGiftsBtn">
+      <span aria-hidden="true">🎁</span>
+      <span>SOVG'ALAR</span>
+    </button>
+  </div>
+
+  <!-- Main 3-Column Layout -->
+  <div class="main-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="left-sidebar" id="leftSidebar">
+      <nav class="side-nav" aria-label="Asosiy navigatsiya">
+        <button type="button" class="side-nav-item active" data-page="home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Bosh sahifa</span>
+        </button>
+        <button type="button" class="side-nav-item" data-page="about">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Biz haqimizda</span>
+        </button>
+        <button type="button" class="side-nav-item" data-page="contact">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Bog'lanish</span>
+        </button>
+        <button type="button" class="side-nav-item" data-page="delivery">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span>Yetkazish</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Center Main Content -->
+    <main class="center-content">
+      <!-- Home View -->
+      <section id="homePageView" class="page-view active">
+        <!-- Hero Carousel -->
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <img src="assets/banner-1.jpg" alt="Zukura Uz Shopda tez kunda ajoyib yangiliklar" class="carousel-bg" />
+              <div class="carousel-overlay slide-1-overlay">
+                <h2 class="slide-1-title">
+                  ZUKURA UZ SHOPDA<br />
+                  TEZ KUNDA AJOYIB<br />
+                  YANGILIKLAR!
+                </h2>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img src="assets/banner-2.svg" alt="Yaqinda Zukura.uz Shopda kutilmoqda" class="carousel-bg" />
+              <div class="carousel-overlay slide-2-overlay">
+                <span class="slide-2-badge">Yaqinda</span>
+                <h2 class="slide-2-title">ZUKURA.UZ SHOPda</h2>
+                <div class="slide-2-ribbon">KUTILMOQDA!</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Oldingi slayd">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Keyingi slayd">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Promo / Xushxabar Card -->
+        <section class="promo-card">
+          <div class="promo-header">
+            <div class="promo-z-badge">Z</div>
+            <h2 class="promo-title">ZUKURA UZ SHOP - O'zbekiston endi Yaponiyaga yanada yaqin !</h2>
+          </div>
+
+          <div class="promo-body">
+            <div class="promo-left">
+              <div class="promo-pill-top">
+                <span class="promo-truck-icon">🚚</span>
+                <span>XUSHXABAR!</span>
+              </div>
+              <div class="promo-pill-main">
+                10,000 Yendan yuqori haridlar uchun<br />
+                yetkazib berish <span class="promo-highlight">AYNAN HOZIRGICHA<br />MUTLAQO BEPUL</span>
+              </div>
+              <button type="button" class="promo-pill-gift" id="openGiftsPromoBtn">
+                5000 YENDAN YUQORI BUYURTMALAR<br />
+                UCHUN SOVG'ALAR O'YNASHILISHIDA<br />
+                ISHTIROK HARID QILING !
+              </button>
+            </div>
+            <div class="promo-right">
+              <img src="assets/dried-fruits-bowl.jpg" alt="O'zbekiston quruq mevalari" class="promo-bowl-img" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar">
+          <button type="button" class="filter-pill active" data-filter="all">
+            <span>Barchasi</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="new">
+            <span class="filter-icon">✨</span>
+            <span>Yangi</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="sale">
+            <span class="filter-icon">🏷️</span>
+            <span>Aksiya</span>
+          </button>
+          <span class="active-category-chip hidden" id="activeCategoryChip">
+            <span id="activeCategoryText"></span>
+            <button type="button" id="clearCategoryBtn" aria-label="Kategoriyani tozalash">✕</button>
+          </span>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-products hidden" id="emptyProducts">
+          <div class="empty-emoji">🔍</div>
+          <h3>Mahsulot topilmadi</h3>
+          <p>Boshqa nom yoki kategoriya bo'yicha qidirib ko'ring.</p>
+          <button type="button" class="btn-reset-filters" id="resetFiltersBtn">Barcha mahsulotlarni ko'rish</button>
+        </div>
+      </section>
+
+      <!-- Secondary Info Pages (About, Contact, Delivery) -->
+      <section id="infoPageView" class="page-view hidden"></section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <p>2026 © ZUKURA UZ SHOP. Barcha huquqlar himoyalangan</p>
+      </footer>
+    </main>
+
+    <!-- Right Katalog Sidebar -->
+    <aside class="right-sidebar" id="rightSidebar">
+      <div class="katalog-card">
+        <div class="katalog-header">
+          <span class="katalog-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <h3>KATALOG</h3>
+          <button type="button" class="katalog-close-mobile" id="katalogCloseMobile" aria-label="Katalogni yopish">✕</button>
+        </div>
+        <div class="katalog-list" id="katalogList">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Surprise / Gifts Button (Bottom Right) -->
+  <button type="button" class="floating-gift-btn" id="floatingGiftBtn" title="Sovg'alar" aria-label="Sovg'alar">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 12 20 22 4 22 4 12"></polyline>
+      <rect x="2" y="7" width="20" height="5"></rect>
+      <line x1="12" y1="22" x2="12" y2="7"></line>
+      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+    </svg>
+  </button>
+
+  <!-- Mobile Bottom Navigation Bar (Visible <= 850px) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobil navigatsiya">
+    <button type="button" class="mobile-nav-item active" data-page="home">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <span>Bosh sahifa</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-page="about">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Biz haqimizda</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-page="contact">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>Bog'lanish</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-page="delivery">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="1" y="3" width="15" height="13"></rect>
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+      </svg>
+      <span>Yetkazish</span>
+    </button>
+  </nav>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="drawer-overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h2>Savat</h2>
+      <button type="button" id="closeCartBtn" class="drawer-close-btn" aria-label="Savatni yopish">✕</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Empty state or items rendered by JS -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span>Umumiy Narx</span>
+        <span id="cartTotalAmount" class="cart-total-price">¥ 0.00</span>
+      </div>
+      <button type="button" id="checkoutBtn" class="btn-checkout">HARID QILISH</button>
+      <button type="button" id="clearCartBtn" class="btn-clear-cart hidden">Savatni tozalash</button>
+    </div>
+  </aside>
+
+  <!-- ORDER CONFIRM MODAL -->
+  <div id="orderConfirmModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card order-modal-card" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <h2 id="orderModalTitle" class="modal-title">Buyurtma berish</h2>
+      <form id="orderForm" novalidate>
+        <div class="form-group">
+          <label for="customerName">Ismingiz</label>
+          <input type="text" id="customerName" name="customerName" placeholder="Ismingiz" required />
+          <span class="field-error" id="errName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="telegramUsername">Telegram foydalanuvchi nomi</label>
+          <input type="text" id="telegramUsername" name="telegramUsername" placeholder="@sardor" required />
+          <span class="field-error" id="errTelegram"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Telefon raqamingiz</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+8170123456789" required />
+          <span class="field-error" id="errPhone"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="prefectureSelect">Prefekturani tanlang</label>
+          <select id="prefectureSelect" name="prefecture" required>
+            <option value="">Prefektura</option>
+          </select>
+          <span class="field-error" id="errPrefecture"></span>
+        </div>
+
+        <!-- Shipping Calculator Preview (shown when prefecture selected) -->
+        <div id="shippingInfoBox" class="shipping-info-box hidden">
+          <div class="shipping-row">
+            <div class="shipping-row-left">
+              <span class="ship-icon dry-icon">📦</span>
+              <span>DRY Yetkazib berish</span>
+            </div>
+            <strong id="dryWeightValue">0.00 kg</strong>
+          </div>
+          <div class="shipping-row">
+            <div class="shipping-row-left">
+              <span class="ship-icon cool-icon">❄️</span>
+              <span>COOL Yetkazib berish</span>
+            </div>
+            <strong id="coolWeightValue">0.00 kg</strong>
+          </div>
+          <div class="shipping-row total-shipping-row">
+            <div class="shipping-row-left">
+              <span class="ship-icon truck-icon">🚚</span>
+              <span>Yetkazib berish narxi</span>
+            </div>
+            <strong id="shippingPriceValue" class="shipping-price-red">¥0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fullAddress">To'liq Manzil</label>
+          <textarea id="fullAddress" name="fullAddress" rows="3" placeholder="〒330-9588 埼玉県さいたま市浦和区常盤６丁目４−４" required></textarea>
+          <span class="field-error" id="errAddress"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-confirm">Tasdiqlash</button>
+          <button type="button" class="btn-cancel" id="cancelOrderBtn">Bekor qilish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SURPRISE / GIFTS MODAL -->
+  <div id="surpriseModal" class="surprise-modal hidden" aria-hidden="true">
+    <div class="modal-card surprise-modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeSurpriseBtn" aria-label="Yopish">✕</button>
+      <div class="surprise-badge">🎁 SOVG'ALAR O'YINI</div>
+      <h3>5,000 Yendan yuqori harid qiling va sovg'a yutib oling!</h3>
+      <p>Har bir 5,000 ¥ dan yuqori buyurtma avtomatik ravishda oylik Zukura Uz Shop sovg'alar o'yinida ishtirok etadi. 10,000 ¥ dan yuqori haridlarda yetkazib berish mutlaqo bepul!</p>
+      <ul class="surprise-list">
+        <li>🥇 1-o'rin: O'zbekiston milliy sovg'alar to'plami</li>
+        <li>🥈 2-o'rin: 3,000 ¥ vaucher</li>
+        <li>🥉 3-o'rin: Bepul yetkazib berish kuponi</li>
+      </ul>
+      <button type="button" class="btn-confirm" id="surpriseShopBtn">Xaridni davom ettirish</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
